@@ -51,11 +51,19 @@ export function Calendario({
   marcas?: ReadonlySet<FechaISO>;
   minimo?: FechaISO;
 }) {
-  const hoy = claveFecha(new Date());
-  const dias = useMemo(
-    () => construirMes(mes, hoy, marcas, seleccion),
-    [mes, hoy, marcas, seleccion],
-  );
+
+// 1. Crear "hoy" a medianoche (sin horas que bloqueen)
+const hoyFecha = new Date();
+hoyFecha.setHours(0, 0, 0, 0);
+
+// 2. Convertir a texto con GUIONES: "2026-12-11"
+const hoyISO = `${hoyFecha.getFullYear()}-${String(hoyFecha.getMonth() + 1).padStart(2, '0')}-${String(hoyFecha.getDate()).padStart(2, '0')}`;
+
+// 3. Pasar el texto correcto a construirMes
+const dias = useMemo(
+  () => construirMes(mes, hoyISO, marcas, seleccion),
+  [mes, hoyISO, marcas, seleccion],
+);
   const titulo = capitalizar(
     new Intl.DateTimeFormat('es-CO', { month: 'long', year: 'numeric' }).format(mes),
   );

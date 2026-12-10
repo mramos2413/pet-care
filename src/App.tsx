@@ -371,6 +371,9 @@ function Raiz() {
           items={[{ valor: 'lista', etiqueta: 'Lista' }, { valor: 'tarjetas', etiqueta: 'Tarjetas' }]}
           valor={tablero.vista}
           onCambio={tablero.setVista}
+          // DESPUÉS (Correcto)
+          onChange={(v) => setVista(v as VistaTablero)}
+          
         />
         <div className="row row--wrap">
           <select className="select" aria-label="Filtrar por estado" style={{ width: 150 }} value={tablero.fEstado} onChange={(e) => tablero.setFEstado(e.target.value as EstadoTarea | 'todos')}>

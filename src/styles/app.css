@@ -1,8 +1,5 @@
-/* src/App.css =============================================================
-   PET-CARE · Hoja de estilos del sistema de diseño (Figma → CSS)
-   Arquitectura: 01 Tokens · 02 Reglas · 03 Base · 04 Shell · 05 Componentes
-                 06 Pantallas · 07 Utilidades · 08 Motion · 09 Responsive
-   ========================================================================= */
+
+
 /* ── 01 · TOKENS ────────────────────────────────────────────────────────── */
 :root {
   /* Familia dominante: crema y café (pelaje, hogar, calidez) */
@@ -60,13 +57,6 @@
   --z-sidebar:30; --z-topbar:40; --z-drawer:60; --z-modal:70; --z-toast:80;
   --sidebar-w:232px; --topbar-h:60px; --content-max:1120px;
 }
-
-/* ── 02 · REGLAS DE DISEÑO (codificadas) ────────────────────────────────────
-   R1 Todo espacio es múltiplo de 4 px (--sp-*). Nada de valores sueltos.
-   R2 Un acento dominante por vista; los semánticos solo comunican estado.
-   R3 Todo interactivo define hover, focus-visible, active y disabled.
-   R4 La elevación pertenece a capas flotantes: card, drawer, modal, toast.
-   R5 Texto mínimo 11.5 px; tinta sobre crema cumple contraste
 
 /* ── 03 · BASE ──────────────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing:border-box; }
@@ -180,7 +170,7 @@ a:hover { color:var(--cafe-700); }
              color var(--dur-2), box-shadow var(--dur-2), transform var(--dur-1);
 }
 .btn:active { transform:translateY(1px); }
-.btn:disabled, .btn.is-disabled { opacity:.5; pointer-events:none; }
+.btn:disabled, .btn.is-disabled { opacity:.6; pointer-events:none; }
 .btn--primary { background:var(--primary); color:#fff; box-shadow:var(--sh-1); }
 .btn--primary:hover { background:var(--primary-600); box-shadow:var(--sh-2); }
 .btn--outline { background:transparent; border-color:var(--line-strong); color:var(--ink-700); }
