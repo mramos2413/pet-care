@@ -170,7 +170,7 @@ a:hover { color:var(--cafe-700); }
              color var(--dur-2), box-shadow var(--dur-2), transform var(--dur-1);
 }
 .btn:active { transform:translateY(1px); }
-.btn:disabled, .btn.is-disabled { opacity:.6; pointer-events:none; }
+.btn:disabled, .btn.is-disabled { opacity:.5; pointer-events:none; }
 .btn--primary { background:var(--primary); color:#fff; box-shadow:var(--sh-1); }
 .btn--primary:hover { background:var(--primary-600); box-shadow:var(--sh-2); }
 .btn--outline { background:transparent; border-color:var(--line-strong); color:var(--ink-700); }
