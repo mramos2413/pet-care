@@ -1,6 +1,5 @@
 
 
-/* ── 01 · TOKENS ────────────────────────────────────────────────────────── */
 :root {
   /* Familia dominante: crema y café (pelaje, hogar, calidez) */
   --cream-50:#fbf8f2; --cream-100:#f6f0e6; --cream-200:#efe6d9;
@@ -58,7 +57,6 @@
   --sidebar-w:232px; --topbar-h:60px; --content-max:1120px;
 }
 
-/* ── 03 · BASE ──────────────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
 body {
