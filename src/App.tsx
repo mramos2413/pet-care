@@ -393,7 +393,7 @@ function Raiz() {
         <GrupoChips
           etiqueta="Categorías"
           valor={tablero.fCategoria}
-          onCambio={tablero.setFCategoria}
+          onCambio={(v) => tablero.setFCategoria(v as CategoriaTarea)}
           opciones={[{ valor: 'todas', etiqueta: 'Todas' }, ...CATEGORIAS_TAREA.map((c) => ({ valor: c, etiqueta: ETIQUETA_CATEGORIA[c] }))]}
         />
         {tablero.vistas.length > 0 && (
