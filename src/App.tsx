@@ -367,11 +367,12 @@ function Raiz() {
     <Tarjeta className="stack">
       <div className="row spread row--wrap">
         <Pestanas
-          etiqueta="Vista del tablero"
+
           items={[{ valor: 'lista', etiqueta: 'Lista' }, { valor: 'tarjetas', etiqueta: 'Tarjetas' }]}
-          valor={tablero.vista}
-          onCambio={tablero.setVista}          
-        />
+        valor={tablero.vista}
+        etiqueta="Vista del tablero"
+        onCambio={(v) => tablero.setVista(v as 'lista' | 'tarjetas')}
+  />        
         <div className="row row--wrap">
           <select className="select" aria-label="Filtrar por estado" style={{ width: 150 }} value={tablero.fEstado} onChange={(e) => tablero.setFEstado(e.target.value as EstadoTarea | 'todos')}>
             <option value="todos">Todos los estados</option>
@@ -390,12 +391,12 @@ function Raiz() {
         </div>
       </div>
       <div className="row row--wrap spread">
-        <GrupoChips
-          etiqueta="Categorías"
-          valor={tablero.fCategoria}
-          onCambio={tablero.setFCategoria}
-          opciones={[{ valor: 'todas', etiqueta: 'Todas' }, ...CATEGORIAS_TAREA.map((c) => ({ valor: c, etiqueta: ETIQUETA_CATEGORIA[c] }))]}
-        />
+       <GrupoChips
+        etiqueta="Categorías"
+        valor={tablero.fCategoria}
+        onCambio={(v) => tablero.setFCategoria(v as CategoriaTarea)}
+        opciones={[{ valor: 'todas', etiqueta: 'Todas' }, ...CATEGORIAS_TAREA.map((c) => ({ valor: c, etiqueta: ETIQUETA_CATEGORIA[c] }))]}
+/>
         {tablero.vistas.length > 0 && (
           <div className="row row--wrap">
             {tablero.vistas.map((v) => (
